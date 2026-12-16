@@ -12,63 +12,66 @@
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.classList.add("js");try{const theme=localStorage.getItem("theme");if(theme==="light"||theme==="dark")document.documentElement.dataset.theme=theme}catch(e){}try{if(sessionStorage.getItem("seen"))document.documentElement.classList.add("seen")}catch(e){}</script>
 </head>
-<body>
+<body data-page-title="pageTitleCV">
 <div class="loader" aria-hidden="true"><div class="lt display" data-split>ma472168</div><div class="count">000</div><div class="bar"></div></div>
 <header class="nav wrap">
   <a class="logo" href="index.html">ma472168</a>
   <nav>
-    <a href="index.html">Inicio</a>
-    <a href="proyectos.html">Proyectos</a>
+    <a href="index.html" data-i18n="home">Inicio</a>
+    <a href="proyectos.html" data-i18n="projects">Proyectos</a>
     <a href="cv.html" aria-current="page">CV</a>
-    <a href="certificados.html" >Certificados</a>
-    <a href="contacto.html">Contacto</a>
+    <a href="certificados.html" data-i18n="certificates">Certificados</a>
+    <a href="contacto.html" data-i18n="contact">Contacto</a>
   </nav>
+  <div class="nav-actions">
+  <button class="language-toggle" type="button" aria-label="Cambiar página a inglés"><span data-language="es" data-lang-active="true">ES</span><span data-language="en">EN</span></button>
   <button class="theme-toggle" type="button" aria-label="Cambiar a tema oscuro" aria-pressed="false">
     <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
     <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg>
   </button>
+  </div>
 </header>
 <main class="wrap">
   <div class="page-head">
-    <h1 class="display terminal" data-split>Currículum</h1>
-    <a class="btn action-button fade" href="assets/CV_Cesar_Martinez_Andrade.pdf" target="_blank" rel="noopener noreferrer">Ver currículum</a>
-    <a class="btn action-button fade" href="assets/CV_Cesar_Martinez_Andrade.pdf" download>Descargar PDF</a>
+    <h1 class="display terminal" data-split data-i18n="curriculum">Currículum</h1>
+    <a class="btn action-button fade" href="assets/CV_Cesar_Martinez_Andrade.pdf" target="_blank" rel="noopener noreferrer" data-i18n="viewCurriculum">Ver currículum</a>
+    <a class="btn action-button fade" href="assets/CV_Cesar_Martinez_Andrade.pdf" download data-i18n="downloadPDF">Descargar PDF</a>
   </div>
 
   <div class="cv-block">
-    <h2>Formación</h2>
+    <h2 data-i18n="education">Formación</h2>
     <div>
-      <div class="item"><h3>Licenciatura en Ciencias Computacionales</h3><p class="when">UAEH, egreso en junio de 2026. Promedio 9.2 de 10.</p><p>Área optativa: Redes de Computadoras.</p></div>
-      <div class="item"><h3>Bachillerato Tecnológico, Técnico en Programación</h3><p class="when">CECyTEH, egreso en julio de 2021.</p></div>
+      <div class="item"><h3 data-i18n="degree">Licenciatura en Ciencias Computacionales</h3><p class="when" data-i18n="degreeDate">UAEH, egreso en junio de 2026. Promedio 9.2 de 10.</p><p data-i18n="elective">Área optativa: Redes de Computadoras.</p></div>
+      <div class="item"><h3 data-i18n="highSchool">Bachillerato Tecnológico, Técnico en Programación</h3><p class="when" data-i18n="highSchoolDate">CECyTEH, egreso en julio de 2021.</p></div>
     </div>
   </div>
 
   <div class="cv-block">
-    <h2>Experiencia</h2>
+    <h2 data-i18n="experience">Experiencia</h2>
     <div>
-      <div class="item"><h3>Prácticas profesionales, ICBI, UAEH</h3><p class="when">Enero a mayo de 2026</p>
-        <ul><li>Realicé las prácticas en el Área de Dirección y Planeación y en la Subdirección Académica.</li><li>Desarrollé un proyecto en Django, con servidor y base de datos, para almacenar información de los profesores.</li></ul></div>
-      <div class="item"><h3>Problem setter y tester, Club de Programación Competitiva, UAEH</h3><p>Creo problemas de programación, los pruebo y los verifico para el club.</p></div>
+      <div class="item"><h3 data-i18n="internship">Prácticas profesionales, ICBI, UAEH</h3><p class="when" data-i18n="internshipDate">Enero a mayo de 2026</p>
+        <ul><li data-i18n="internshipItem1">Realicé las prácticas en el Área de Dirección y Planeación y en la Subdirección Académica.</li><li data-i18n="internshipItem2">Desarrollé un proyecto en Django, con servidor y base de datos, para almacenar información de los profesores.</li></ul></div>
+      <div class="item"><h3 data-i18n="competitive">Problem setter y tester, Club de Programación Competitiva, UAEH</h3><p data-i18n="competitiveDesc">Creo problemas de programación, los pruebo y los verifico para el club.</p></div>
     </div>
   </div>
 
   <div class="cv-block">
-    <h2>Certificaciones</h2>
+    <h2 data-i18n="certifications">Certificaciones</h2>
     <div>
-      <div class="item"><h3>CCNAv7, Cisco Networking Academy</h3><p>Redes empresariales, seguridad y automatización.</p></div>
-      <div class="item"><h3>Inglés B1 (467 puntos)</h3><p>Examen con fines de titulación, Centro de Lenguas UAEH.</p></div>
+      <div class="item"><h3>CCNAv7, Cisco Networking Academy</h3><p data-i18n="ciscoDesc">Redes empresariales, seguridad y automatización.</p></div>
+      <div class="item"><h3>Inglés B1 (467 puntos)</h3><p data-i18n="englishB1">Examen con fines de titulación, Centro de Lenguas UAEH.</p></div>
     </div>
   </div>
 
   <div class="cv-block">
-    <h2>Habilidades</h2>
+    <h2 data-i18n="skills">Habilidades</h2>
     <div>
-      <div class="item"><h3>Técnicas</h3><p>Python, C++, Django, MySQL, Firebase, Supabase, Vercel, GitHub, GitHub Actions, Cisco Packet Tracer, servidores Ubuntu, Arduino, Photoshop y paquetería Office.</p></div>
-      <div class="item"><h3>Idiomas</h3><p>Español (nativo) e inglés (B1).</p></div>
+      <div class="item"><h3 data-i18n="technical">Técnicas</h3><p>Python, C++, Django, MySQL, Firebase, Supabase, Vercel, GitHub, GitHub Actions, Cisco Packet Tracer, servidores Ubuntu, Arduino, Photoshop y paquetería Office.</p></div>
+      <div class="item"><h3 data-i18n="languages">Idiomas</h3><p data-i18n="languagesDesc">Español (nativo) e inglés (B1).</p></div>
     </div>
   </div>
 </main>
-<footer class="wrap">© 2026 César Martínez Andrade. Mineral de la Reforma, Hidalgo.</footer>
+<footer class="wrap">© 2026 César Martínez Andrade. <span data-i18n="footerLocation">Mineral de la Reforma, Hidalgo.</span></footer>
 <script src="js/main.js"></script>
 </body>
 </html>

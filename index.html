@@ -12,30 +12,33 @@
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.classList.add("js");try{const theme=localStorage.getItem("theme");if(theme==="light"||theme==="dark")document.documentElement.dataset.theme=theme}catch(e){}try{if(sessionStorage.getItem("seen"))document.documentElement.classList.add("seen")}catch(e){}</script>
 </head>
-<body>
+<body data-page-title="pageTitleIndex">
 <div class="loader" aria-hidden="true"><div class="lt display" data-split>ma472168</div><div class="count">000</div><div class="bar"></div></div>
 <header class="nav wrap">
   <a class="logo" href="index.html">ma472168</a>
   <nav>
-    <a href="index.html" aria-current="page">Inicio</a>
-    <a href="proyectos.html">Proyectos</a>
+    <a href="index.html" aria-current="page" data-i18n="home">Inicio</a>
+    <a href="proyectos.html" data-i18n="projects">Proyectos</a>
     <a href="cv.html" >CV</a>
-    <a href="certificados.html" >Certificados</a>
-    <a href="contacto.html">Contacto</a>
+    <a href="certificados.html" data-i18n="certificates">Certificados</a>
+    <a href="contacto.html" data-i18n="contact">Contacto</a>
   </nav>
+  <div class="nav-actions">
+  <button class="language-toggle" type="button" aria-label="Cambiar página a inglés"><span data-language="es" data-lang-active="true">ES</span><span data-language="en">EN</span></button>
   <button class="theme-toggle" type="button" aria-label="Cambiar a tema oscuro" aria-pressed="false">
     <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
     <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg>
   </button>
+  </div>
 </header>
 <main>
 <div class="wrap hero">
   <h1 class="display" data-split>César Martínez Andrade</h1>
   <img class="portrait-photo" src="assets/foto-perfil.JPEG" alt="César Martínez Andrade" fetchpriority="high">
   <div class="hero-foot fade">
-    <p>Egresado de la licenciatura en Ciencias Computacionales. Construyo sitios web, redes y automatizaciones.</p>
+    <p data-i18n="portfolioHero">Egresado de la licenciatura en Ciencias Computacionales. Construyo sitios web, redes y automatizaciones.</p>
     <div class="links">
-      <a href="cv.html">Ver CV</a>
+      <a href="cv.html" data-i18n="viewCV">Ver CV</a>
       <a href="https://github.com/ma472168">GitHub</a>
       <a href="https://www.linkedin.com/in/ma472168">LinkedIn</a>
     </div>
@@ -43,13 +46,13 @@
 </div>
 
 <section class="wrap">
-  <p class="statement wide" data-split data-highlight="me especialicé en redes de computadoras.">Estudié en la UAEH con promedio de 9.2 y me especialicé en redes de computadoras.</p>
-  <p class="statement wide statement-right" style="margin-top: 3rem;" data-split data-highlight="técnico en programación">Fui egresado del bachiller como técnico en programación en Julio de 2021.</p>
-  <p class="statement wide" style="margin-top: 3rem;" data-split data-highlight="página web dinamica">Mi ultimo proyecto fue una página web dinamica para un portafolio de Artes Visuales.</p>
+  <p class="statement wide" data-split data-i18n-highlight="highlight1" data-i18n="statement1">Estudié en la UAEH con promedio de 9.2 y me especialicé en redes de computadoras.</p>
+  <p class="statement wide statement-right" style="margin-top: 3rem;" data-split data-i18n-highlight="highlight2" data-i18n="statement2">Fui egresado del bachiller como técnico en programación en Julio de 2021.</p>
+  <p class="statement wide" style="margin-top: 3rem;" data-split data-i18n-highlight="highlight3" data-i18n="statement3">Mi ultimo proyecto fue una página web dinamica para un portafolio de Artes Visuales.</p>
 </section>
 
 </main>
-<footer class="wrap">© 2026 César Martínez Andrade. Mineral de la Reforma, Hidalgo.</footer>
+<footer class="wrap">© 2026 César Martínez Andrade. <span data-i18n="footerLocation">Mineral de la Reforma, Hidalgo.</span></footer>
 <script src="js/main.js"></script>
 </body>
 </html>

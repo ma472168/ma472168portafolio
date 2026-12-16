@@ -16,7 +16,7 @@
   <script>document.documentElement.classList.add("js"); try { const theme = localStorage.getItem("theme"); if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme } catch (e) { } try { if (sessionStorage.getItem("seen")) document.documentElement.classList.add("seen") } catch (e) { }</script>
 </head>
 
-<body>
+<body data-page-title="pageTitleContact">
   <div class="loader" aria-hidden="true">
     <div class="lt display" data-split>ma472168</div>
     <div class="count">000</div>
@@ -25,12 +25,14 @@
   <header class="nav wrap">
     <a class="logo" href="index.html">ma472168</a>
     <nav>
-      <a href="index.html">Inicio</a>
-      <a href="proyectos.html">Proyectos</a>
+      <a href="index.html" data-i18n="home">Inicio</a>
+      <a href="proyectos.html" data-i18n="projects">Proyectos</a>
       <a href="cv.html">CV</a>
-      <a href="certificados.html">Certificados</a>
-      <a href="contacto.html" aria-current="page">Contacto</a>
+      <a href="certificados.html" data-i18n="certificates">Certificados</a>
+      <a href="contacto.html" aria-current="page" data-i18n="contact">Contacto</a>
     </nav>
+    <div class="nav-actions">
+    <button class="language-toggle" type="button" aria-label="Cambiar página a inglés"><span data-language="es" data-lang-active="true">ES</span><span data-language="en">EN</span></button>
     <button class="theme-toggle" type="button" aria-label="Cambiar a tema oscuro" aria-pressed="false">
       <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -44,10 +46,11 @@
         <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path>
       </svg>
     </button>
+    </div>
   </header>
   <main class="wrap contact-page">
     <div class="page-head contact-head">
-      <h1 class="display terminal" data-split>Contacto</h1>
+      <h1 class="display terminal" data-split data-i18n="contact">Contacto</h1>
     </div>
     <div class="contact-grid">
       <a class="contact-card fade" href="mailto:ma472168@uaeh.edu.mx,cesarmtzandrade15@gmail.com">
@@ -55,7 +58,7 @@
           <rect x="3" y="5" width="18" height="14" rx="1"></rect>
           <path d="m3 7 9 6 9-6"></path>
         </svg>
-        <span><span class="contact-label">Correos</span><span
+        <span><span class="contact-label" data-i18n="emails">Correos</span><span
             class="contact-value contact-email">ma472168@uaeh.edu.mx</span><span
             class="contact-value contact-email">cesarmtzandrade15@gmail.com</span></span>
       </a>
@@ -67,7 +70,7 @@
           </path>
         </svg>
         <span><span class="contact-label">LinkedIn</span><span class="contact-value">ma472168</span><span
-            class="contact-detail">Conectemos profesionalmente</span></span>
+            class="contact-detail" data-i18n="connect">Conectemos profesionalmente</span></span>
       </a>
       <a class="contact-card fade" href="https://github.com/ma472168" target="_blank" rel="noopener noreferrer">
         <svg class="contact-icon github" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -76,19 +79,19 @@
           </path>
         </svg>
         <span><span class="contact-label">GitHub</span><span class="contact-value">ma472168</span><span
-            class="contact-detail">Mira mis proyectos y código</span></span>
+            class="contact-detail" data-i18n="projectCode">Mira mis proyectos y código</span></span>
       </a>
       <div class="contact-card fade">
         <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
           <circle cx="12" cy="10" r="2.5"></circle>
         </svg>
-        <span><span class="contact-label">Ubicación</span><span class="contact-value">Mineral de la Reforma</span><span
-            class="contact-detail">Hidalgo, México</span></span>
+        <span><span class="contact-label" data-i18n="location">Ubicación</span><span class="contact-value" data-i18n="reformLocation">Mineral de la Reforma</span><span
+            class="contact-detail" data-i18n="mexico">Hidalgo, México</span></span>
       </div>
     </div>
   </main>
-  <footer class="wrap">© 2026 César Martínez Andrade. Mineral de la Reforma, Hidalgo.</footer>
+  <footer class="wrap">© 2026 César Martínez Andrade. <span data-i18n="footerLocation">Mineral de la Reforma, Hidalgo.</span></footer>
   <script src="js/main.js"></script>
 </body>
 

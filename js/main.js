@@ -1,13 +1,143 @@
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const seen = (() => { try { return sessionStorage.getItem('seen'); } catch (e) { return null; } })();
 
+const translations = {
+  es: {
+    pageTitleIndex: 'César Martínez Andrade',
+    pageTitleProjects: 'Proyectos | César Martínez Andrade',
+    pageTitleCV: 'CV | César Martínez Andrade',
+    pageTitleCertificates: 'Certificados | César Martínez Andrade',
+    pageTitleContact: 'Contacto | César Martínez Andrade',
+    home: 'Inicio', projects: 'Proyectos', certificates: 'Certificados', contact: 'Contacto',
+    darkTheme: 'Cambiar a tema oscuro', lightTheme: 'Cambiar a tema claro',
+    switchToEnglish: 'Cambiar página a inglés', switchToSpanish: 'Cambiar página a español',
+    viewCV: 'Ver CV', portfolioHero: 'Egresado de la licenciatura en Ciencias Computacionales. Construyo sitios web, redes y automatizaciones.',
+    statement1: 'Estudié en la UAEH con promedio de 9.2 y me especialicé en redes de computadoras.',
+    highlight1: 'me especialicé en redes de computadoras.',
+    statement2: 'Fui egresado del bachiller como técnico en programación en Julio de 2021.',
+    highlight2: 'técnico en programación',
+    statement3: 'Mi ultimo proyecto fue una página web dinamica para un portafolio de Artes Visuales.',
+    highlight3: 'página web dinamica',
+    footerLocation: 'Mineral de la Reforma, Hidalgo.',
+    projectPortfolio: 'Sitio web de portafolio', projectPortfolioMeta: 'Instituto de Artes, UAEH',
+    projectSales: 'Dashboard de ventas online', projectSalesMeta: 'Proyecto web',
+    projectTransport: 'Mineral de la Reforma y Pachuca', published: 'Publicado', developing: 'En desarrollo',
+    portfolioDesc: 'Sitio web desarrollado y desplegado con Vercel, Supabase y GitHub.',
+    salesDesc: 'Plataforma en línea para la administración de ventas.',
+    routesDesc: 'Mapa digital con las rutas de transporte público de ambos municipios.',
+    githubDesc: 'Archivos README que se actualizan solos mediante GitHub Actions y consumo de APIs.',
+    sieDesc: 'Proyecto en Django con servidor Ubuntu y base de datos SQL Server para almacenar la información de los profesores.',
+    visitSite: 'Visitar sitio', viewProgress: 'Ver avance', viewRepository: 'Ver repositorio', viewDetails: 'Ver detalles',
+    automation: 'Automatización', githubAPIs: 'GitHub Actions y APIs', professionalInternship: 'Prácticas profesionales',
+    curriculum: 'Currículum', viewCurriculum: 'Ver currículum', downloadPDF: 'Descargar PDF',
+    education: 'Formación', experience: 'Experiencia', certifications: 'Certificaciones', skills: 'Habilidades',
+    degree: 'Licenciatura en Ciencias Computacionales', degreeDate: 'UAEH, egreso en junio de 2026. Promedio 9.2 de 10.',
+    elective: 'Área optativa: Redes de Computadoras.', highSchool: 'Bachillerato Tecnológico, Técnico en Programación', highSchoolDate: 'CECyTEH, egreso en julio de 2021.',
+    internship: 'Prácticas profesionales, ICBI, UAEH', internshipDate: 'Enero a mayo de 2026',
+    internshipItem1: 'Realicé las prácticas en el Área de Dirección y Planeación y en la Subdirección Académica.',
+    internshipItem2: 'Desarrollé un proyecto en Django, con servidor y base de datos, para almacenar información de los profesores.',
+    competitive: 'Problem setter y tester, Club de Programación Competitiva, UAEH',
+    competitiveDesc: 'Creo problemas de programación, los pruebo y los verifico para el club.',
+    ciscoDesc: 'Redes empresariales, seguridad y automatización.', englishB1: 'Examen con fines de titulación, Centro de Lenguas UAEH.',
+    technical: 'Técnicas', languages: 'Idiomas', languagesDesc: 'Español (nativo) e inglés (B1).',
+    openCertificate: 'Abrir certificado', englishExam: 'Examen con fines de titulación.',
+    emails: 'Correos', connect: 'Conectemos profesionalmente', projectCode: 'Mira mis proyectos y código', location: 'Ubicación',
+    reformLocation: 'Mineral de la Reforma', mexico: 'Hidalgo, México'
+  },
+  en: {
+    pageTitleIndex: 'César Martínez Andrade',
+    pageTitleProjects: 'Projects | César Martínez Andrade',
+    pageTitleCV: 'CV | César Martínez Andrade',
+    pageTitleCertificates: 'Certificates | César Martínez Andrade',
+    pageTitleContact: 'Contact | César Martínez Andrade',
+    home: 'Home', projects: 'Projects', certificates: 'Certificates', contact: 'Contact',
+    darkTheme: 'Switch to dark theme', lightTheme: 'Switch to light theme',
+    switchToEnglish: 'Switch page to English', switchToSpanish: 'Switch page to Spanish',
+    viewCV: 'View CV', portfolioHero: 'Computational Sciences graduate. I build websites, networks, and automation.',
+    statement1: 'I studied at UAEH with a 9.2 GPA and specialized in computer networks.',
+    highlight1: 'specialized in computer networks.',
+    statement2: 'I graduated from high school as a programming technician in July 2021.',
+    highlight2: 'programming technician',
+    statement3: 'My latest project was a dynamic website for a Visual Arts portfolio.',
+    highlight3: 'dynamic website',
+    footerLocation: 'Mineral de la Reforma, Hidalgo.',
+    projectPortfolio: 'Portfolio website', projectPortfolioMeta: 'Institute of Arts, UAEH',
+    projectSales: 'Online sales dashboard', projectSalesMeta: 'Web project',
+    projectTransport: 'Mineral de la Reforma and Pachuca', published: 'Published', developing: 'In development',
+    portfolioDesc: 'Website developed and deployed with Vercel, Supabase, and GitHub.',
+    salesDesc: 'Online platform for sales administration.',
+    routesDesc: 'Digital map of public transportation routes in both municipalities.',
+    githubDesc: 'README files that update automatically through GitHub Actions and API consumption.',
+    sieDesc: 'Django project with an Ubuntu server and SQL Server database for storing faculty information.',
+    visitSite: 'Visit website', viewProgress: 'View progress', viewRepository: 'View repository', viewDetails: 'View details',
+    automation: 'Automation', githubAPIs: 'GitHub Actions and APIs', professionalInternship: 'Professional internship',
+    curriculum: 'Résumé', viewCurriculum: 'View résumé', downloadPDF: 'Download PDF',
+    education: 'Education', experience: 'Experience', certifications: 'Certifications', skills: 'Skills',
+    degree: 'Bachelor’s Degree in Computational Sciences', degreeDate: 'UAEH, graduated June 2026. GPA 9.2/10.',
+    elective: 'Optional area: Computer Networks.', highSchool: 'Technological High School, Programming Technician', highSchoolDate: 'CECyTEH, graduated July 2021.',
+    internship: 'Professional internship, ICBI, UAEH', internshipDate: 'January to May 2026',
+    internshipItem1: 'I completed my internship in the Directorate and Planning Office and the Academic Subdirectorate.',
+    internshipItem2: 'I developed a Django project with a server and database to store faculty information.',
+    competitive: 'Problem setter and tester, UAEH Competitive Programming Club',
+    competitiveDesc: 'I create programming problems and test and verify them for the club.',
+    ciscoDesc: 'Enterprise networking, security, and automation.', englishB1: 'Degree qualification exam, UAEH Language Center.',
+    technical: 'Technical', languages: 'Languages', languagesDesc: 'Spanish (native) and English (B1).',
+    openCertificate: 'Open certificate', englishExam: 'Degree qualification exam.',
+    emails: 'Emails', connect: 'Let’s connect professionally', projectCode: 'Explore my projects and code', location: 'Location',
+    reformLocation: 'Mineral de la Reforma', mexico: 'Hidalgo, Mexico'
+  }
+};
+
+let language = (() => { try { return localStorage.getItem('language') === 'en' ? 'en' : 'es'; } catch (e) { return 'es'; } })();
+const setLanguageText = (lang) => {
+  const dict = translations[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (dict[key] !== undefined) el.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-highlight]').forEach(el => {
+    const key = el.dataset.i18nHighlight;
+    if (dict[key] !== undefined) el.dataset.highlight = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    const key = el.dataset.i18nAria;
+    if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
+  });
+  const titleKey = document.body.dataset.pageTitle;
+  if (titleKey && dict[titleKey]) document.title = dict[titleKey];
+};
+
+setLanguageText(language);
+
+const languageToggle = document.querySelector('.language-toggle');
+if (languageToggle) {
+  const updateLanguageButton = () => {
+    const dict = translations[language];
+    languageToggle.setAttribute('aria-label', language === 'en' ? dict.switchToSpanish : dict.switchToEnglish);
+    languageToggle.setAttribute('title', language === 'en' ? dict.switchToSpanish : dict.switchToEnglish);
+    languageToggle.querySelectorAll('[data-language]').forEach(part => {
+      part.dataset.langActive = String(part.dataset.language === language);
+    });
+  };
+  updateLanguageButton();
+  languageToggle.addEventListener('click', () => {
+    language = language === 'es' ? 'en' : 'es';
+    try { localStorage.setItem('language', language); } catch (e) {}
+    setLanguageText(language);
+    updateLanguageButton();
+    window.location.reload();
+  });
+}
+
 const themeToggle = document.querySelector('.theme-toggle');
 if (themeToggle) {
   const getTheme = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   const updateThemeButton = () => {
     const isDark = getTheme() === 'dark';
+    const dict = translations[language];
     themeToggle.setAttribute('aria-pressed', String(isDark));
-    themeToggle.setAttribute('aria-label', isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+    themeToggle.setAttribute('aria-label', isDark ? dict.lightTheme : dict.darkTheme);
   };
 
   updateThemeButton();
