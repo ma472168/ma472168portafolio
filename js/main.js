@@ -110,7 +110,7 @@ const setLanguageText = (lang) => {
 
 setLanguageText(language);
 
-const languageToggle = document.querySelector('.language-toggle');
+const languageToggle = document.querySelector('.lang-toggle');
 if (languageToggle) {
   const updateLanguageButton = () => {
     const dict = translations[language];

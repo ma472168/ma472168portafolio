@@ -169,6 +169,12 @@ footer{padding-block:2rem 3rem;color:var(--mute);font-size:.9rem;border-top:1px 
   .js .hero h1 .w:last-child::after,
   .js .terminal .w:last-child::after{animation:none;opacity:1}
 }
+/* Idioma */
+.tools{display:flex;align-items:center;gap:.65rem}
+.lang-toggle{display:flex;align-items:center;height:2.5rem;padding:.2rem;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--mute);font:700 .75rem "Roboto",sans-serif;letter-spacing:.02em;cursor:pointer}
+.lang-toggle span{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;transition:background .3s var(--ease),color .3s var(--ease)}
+.lang-toggle span[data-lang-active="true"]{background:var(--ink);color:var(--bg)}
+.lang-toggle:hover{border-color:var(--ink)}
 
 /* Móvil */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
