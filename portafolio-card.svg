@@ -1,13 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="700" height="120" viewBox="0 0 700 120">
-  <rect x="1" y="1" width="698" height="118" rx="16" fill="#0d1117" stroke="#30363d"/>
-  <circle cx="28" cy="26" r="6" fill="#ff5f56"/>
-  <circle cx="48" cy="26" r="6" fill="#ffbd2e"/>
-  <circle cx="68" cy="26" r="6" fill="#27c93f"/>
-  <text x="350" y="31" text-anchor="middle" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="13" fill="#8b949e">cesar@portfolio: ~</text>
-  <text x="40" y="78" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="22" fill="#c9d1d9">
-    <tspan fill="#53b14f">$</tspan> open <tspan fill="#58a6ff">xenredda.me</tspan>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="280" viewBox="0 0 900 280">
+  <rect width="900" height="280" fill="#000"/>
+  <rect x="0.5" y="0.5" width="899" height="279" fill="none" stroke="#fff" stroke-opacity=".2"/>
+
+  <!-- barra superior -->
+  <text x="40" y="42" font-family="Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="800" letter-spacing="-0.5" fill="#fff">ma472168</text>
+  <text x="860" y="42" text-anchor="end" font-family="Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="500" fill="#8c8c8c">
+    <tspan>Inicio</tspan><tspan dx="28">Proyectos</tspan><tspan dx="28">CV</tspan><tspan dx="28">Certificados</tspan><tspan dx="28">Contacto</tspan>
   </text>
-  <rect x="270" y="60" width="12" height="22" fill="#c9d1d9">
-    <animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/>
-  </rect>
+  <line x1="0" y1="64" x2="900" y2="64" stroke="#fff" stroke-opacity=".2"/>
+
+  <!-- prompt + título con cursor -->
+  <text x="40" y="104" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="14" fill="#8c8c8c">ma472168@xenredda:~$ open</text>
+  <text x="40" y="182" font-family="Roboto,'Helvetica Neue',Arial,sans-serif" font-size="88" font-weight="900" letter-spacing="-4" fill="#fff">xenredda.me<tspan fill="#fff"><animate attributeName="fill-opacity" values="1;0" dur="1s" calcMode="discrete" repeatCount="indefinite"/>_</tspan></text>
+
+  <!-- pie -->
+  <line x1="0" y1="212" x2="900" y2="212" stroke="#fff" stroke-opacity=".2"/>
+  <text x="40" y="249" font-family="Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" fill="#8c8c8c">Desarrollo web, redes y automatización.</text>
+  <text x="860" y="249" text-anchor="end" font-family="Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#fff">Abrir portafolio →</text>
 </svg>
