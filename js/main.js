@@ -1,5 +1,11 @@
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const seen = (() => { try { return sessionStorage.getItem('seen'); } catch (e) { return null; } })();
+const LAST_UPDATED = '2026-12-18';
+
+const CV_FILES = {
+  es: 'assets/CV_Cesar_Martinez_Andrade_ES.pdf',
+  en: 'assets/CV_Cesar_Martinez_Andrade_EN.pdf'
+}
 
 const translations = {
   es: {
@@ -47,7 +53,8 @@ const translations = {
     openCertificate: 'Abrir certificado', englishExam: 'Examen con fines de titulación.',
     emails: 'Correos', connect: 'Conectemos profesionalmente', projectCode: 'Mira mis proyectos y código',
     follow: 'Sígueme en Instagram', location: 'Ubicación',
-    reformLocation: 'Mineral de la Reforma', mexico: 'Hidalgo, México'
+    reformLocation: 'Mineral de la Reforma', mexico: 'Hidalgo, México',
+    lastUpdated: 'Última actualización: ' 
   },
   en: {
     pageTitleIndex: 'César Martínez Andrade',
@@ -94,7 +101,8 @@ const translations = {
     openCertificate: 'Open certificate', englishExam: 'Degree qualification exam.',
     emails: 'Emails', connect: 'Let’s connect professionally', projectCode: 'Explore my projects and code',
     follow: 'Follow me on Instagram', location: 'Location',
-    reformLocation: 'Mineral de la Reforma', mexico: 'Hidalgo, Mexico'
+    reformLocation: 'Mineral de la Reforma', mexico: 'Hidalgo, Mexico',
+    lastUpdated: 'Last updated: '
   }
 };
 
@@ -114,6 +122,15 @@ const setLanguageText = (lang) => {
     const key = el.dataset.i18nAria;
     if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
   });
+    document.querySelectorAll('[data-cv]').forEach(a => a.setAttribute('href', CV_FILES[lang]));
+  const footer = document.querySelector('footer');
+  if (footer) {
+    let updated = footer.querySelector('.updated');
+    if (!updated) { updated = document.createElement('span'); updated.className = 'updated'; footer.append(updated); }
+    const date = new Date(LAST_UPDATED + 'T12:00:00');
+    const formatted = date.toLocaleDateString(lang === 'en' ? 'en-US' : 'es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+    updated.textContent = dict.lastUpdated + ' ' + formatted;
+  }
   const titleKey = document.body.dataset.pageTitle;
   if (titleKey && dict[titleKey]) document.title = dict[titleKey];
 };

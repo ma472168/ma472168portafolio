@@ -229,3 +229,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   section:hover .row:not(:hover),.links:hover a:not(:hover){opacity:1}
   .row:hover h3{transform:none}
 }
+
+/* Fecha de última actualización */
+.updated{float:right;font-size:.9em}
+footer::after{content:"";display:block;clear:both}
+@media(max-width:720px){.updated{float:none;display:block;margin-top:.35rem}}
