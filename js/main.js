@@ -45,7 +45,8 @@ const translations = {
     ciscoDesc: 'Redes empresariales, seguridad y automatización.', englishB1: 'Examen con fines de titulación, Centro de Lenguas UAEH.',
     technical: 'Técnicas', languages: 'Idiomas', languagesDesc: 'Español (nativo) e inglés (B1).',
     openCertificate: 'Abrir certificado', englishExam: 'Examen con fines de titulación.',
-    emails: 'Correos', connect: 'Conectemos profesionalmente', projectCode: 'Mira mis proyectos y código', location: 'Ubicación',
+    emails: 'Correos', connect: 'Conectemos profesionalmente', projectCode: 'Mira mis proyectos y código',
+    follow: 'Sígueme en Instagram', location: 'Ubicación',
     reformLocation: 'Mineral de la Reforma', mexico: 'Hidalgo, México'
   },
   en: {
@@ -91,7 +92,8 @@ const translations = {
     ciscoDesc: 'Enterprise networking, security, and automation.', englishB1: 'Degree qualification exam, UAEH Language Center.',
     technical: 'Technical', languages: 'Languages', languagesDesc: 'Spanish (native) and English (B1).',
     openCertificate: 'Open certificate', englishExam: 'Degree qualification exam.',
-    emails: 'Emails', connect: 'Let’s connect professionally', projectCode: 'Explore my projects and code', location: 'Location',
+    emails: 'Emails', connect: 'Let’s connect professionally', projectCode: 'Explore my projects and code',
+    follow: 'Follow me on Instagram', location: 'Location',
     reformLocation: 'Mineral de la Reforma', mexico: 'Hidalgo, Mexico'
   }
 };
