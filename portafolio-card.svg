@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="120" viewBox="0 0 700 120">
+  <rect x="1" y="1" width="698" height="118" rx="16" fill="#0d1117" stroke="#30363d"/>
+  <circle cx="28" cy="26" r="6" fill="#ff5f56"/>
+  <circle cx="48" cy="26" r="6" fill="#ffbd2e"/>
+  <circle cx="68" cy="26" r="6" fill="#27c93f"/>
+  <text x="350" y="31" text-anchor="middle" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="13" fill="#8b949e">cesar@portfolio: ~</text>
+  <text x="40" y="78" font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="22" fill="#c9d1d9">
+    <tspan fill="#53b14f">$</tspan> open <tspan fill="#58a6ff">xenredda.me</tspan>
+  </text>
+  <rect x="270" y="60" width="12" height="22" fill="#c9d1d9">
+    <animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/>
+  </rect>
+</svg>
