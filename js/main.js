@@ -1,6 +1,6 @@
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const seen = (() => { try { return sessionStorage.getItem('seen'); } catch (e) { return null; } })();
-const LAST_UPDATED = '2026-12-18';
+const LAST_UPDATED = '2026-12-25';
 
 const CV_FILES = {
   es: 'assets/CV_Cesar_Martinez_Andrade_ES.pdf',
