@@ -54,7 +54,14 @@ const translations = {
     emails: 'Correos', connect: 'Conectemos profesionalmente', projectCode: 'Mira mis proyectos y código',
     follow: 'Sígueme en Instagram', location: 'Ubicación',
     reformLocation: 'Mineral de la Reforma', mexico: 'Hidalgo, México',
+    cyberDesc: 'Amenazas, vulnerabilidades, detección y defensa.',
+    linuxDesc: 'Línea de comandos, archivos, permisos y scripts básicos.',
+    withNDG: 'En colaboración con NDG',
+    viewBadge: 'Ver insignia',
+    englishTitle: 'Inglés B1 (467 puntos)',
+    technicalList: 'Python, C++, Django, MySQL, SQL Server, Firebase, Supabase, Vercel, GitHub, GitHub Actions, Cisco Packet Tracer, servidores Ubuntu, línea de comandos Linux, Arduino, Photoshop y paquetería Office.',
     lastUpdated: 'Última actualización: ' 
+
   },
   en: {
     pageTitleIndex: 'César Martínez Andrade',
@@ -102,6 +109,12 @@ const translations = {
     emails: 'Emails', connect: 'Let’s connect professionally', projectCode: 'Explore my projects and code',
     follow: 'Follow me on Instagram', location: 'Location',
     reformLocation: 'Mineral de la Reforma', mexico: 'Hidalgo, Mexico',
+    cyberDesc: 'Threats, vulnerabilities, detection, and defense.',
+    linuxDesc: 'Command line, files, permissions, and basic scripting.',
+    withNDG: 'In collaboration with NDG',
+    viewBadge: 'View badge',
+    englishTitle: 'English B1 (score: 467)',
+    technicalList: 'Python, C++, Django, MySQL, SQL Server, Firebase, Supabase, Vercel, GitHub, GitHub Actions, Cisco Packet Tracer, Ubuntu servers, Linux command line, Arduino, Photoshop, and Microsoft Office.',
     lastUpdated: 'Last updated: '
   }
 };
