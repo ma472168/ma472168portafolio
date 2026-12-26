@@ -1,0 +1,33 @@
+name: Generar CV
+
+on:
+  push:
+    paths:
+      - "assets/cv/**"
+      - ".github/workflows/cv.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-recommended
+
+      - name: Compilar ES y EN
+        run: bash assets/cv/build.sh
+
+      - name: Guardar los PDF en el repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/CV_Cesar_Martinez_Andrade_*.pdf
+          git diff --cached --quiet || git commit -m "Actualiza CV (ES y EN)"
+          git push
